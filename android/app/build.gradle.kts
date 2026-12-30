@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.terraunveil.terra_unveil"
-    compileSdk = maxOf(flutter.compileSdkVersion, 36)
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
