@@ -96,7 +96,8 @@ class _FogOfWarPainter extends CustomPainter {
       final drawnBuckets = <int>{};
 
       for (final cell in cells) {
-        final offset = camera.latLngToScreenOffset(LatLng(cell.lat, cell.lng));
+        final pt = camera.latLngToScreenPoint(LatLng(cell.lat, cell.lng));
+        final offset = Offset(pt.x, pt.y);
         if (!cullRect.contains(offset)) continue;
 
         final bx = (offset.dx / bucketSizePx).round();
