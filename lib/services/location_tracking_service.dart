@@ -133,20 +133,21 @@ class LocationTrackingService {
     if (defaultTargetPlatform == TargetPlatform.android) {
       settings = AndroidSettings(
         accuracy: LocationAccuracy.high,
-        distanceFilter: 12,
-        intervalDuration: const Duration(seconds: 4),
+        forceLocationManager: false,
+        distanceFilter: 25,
+        intervalDuration: const Duration(seconds: 15),
         foregroundNotificationConfig: const ForegroundNotificationConfig(
           notificationTitle: 'TerraUnveil — Exploring',
           notificationText: 'Unveiling fog of war in real time',
           notificationChannelName: 'TerraUnveil Live GPS Tracking',
-          enableWakeLock: true,
+          enableWakeLock: false,
           setOngoing: true,
         ),
       );
     } else {
       settings = const LocationSettings(
         accuracy: LocationAccuracy.high,
-        distanceFilter: 12,
+        distanceFilter: 25,
       );
     }
 
@@ -170,7 +171,8 @@ class LocationTrackingService {
   /// Stops live tracking and dismisses the foreground service notification.
   Future<void> stopTracking() async {
     _isTracking = false;
-    await _positionSubscription?.cancel();
+    final sub = _positionSubscription;
     _positionSubscription = null;
+    await sub?.cancel();
   }
 }
