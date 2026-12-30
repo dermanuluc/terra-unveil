@@ -21,9 +21,11 @@ subprojects {
 
 subprojects {
     plugins.withId("com.android.library") {
-        afterEvaluate {
-            extensions.findByType(com.android.build.api.dsl.LibraryExtension::class.java)?.apply {
-                compileSdk = 36
+        extensions.configure<com.android.build.api.variant.LibraryAndroidComponentsExtension> {
+            finalizeDsl { extension ->
+                if ((extension.compileSdk ?: 0) < 36) {
+                    extension.compileSdk = 36
+                }
             }
         }
     }
